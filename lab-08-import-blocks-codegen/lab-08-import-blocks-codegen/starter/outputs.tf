@@ -1,0 +1,24 @@
+# =====================================================================
+# Lab 08 — STARTER: outputs sau khi import + refactor xong.
+# =====================================================================
+
+# TODO O1: output "urls"       = map { app_key => "http://localhost:<port>" }
+# TODO O2: output "network_id" = docker_network.main.id
+# TODO O3: output "volumes"    = sort(list of volume names)
+output "urls" {
+  description = "Map of app key → URL (http://localhost:<port>)."
+  value = {
+    for k, c in docker_container.app :
+    k => "http://localhost:${tolist(c.ports)[0].external}"
+  }
+}
+
+output "network_id" {
+  description = "Docker network ID of the shared bridge network."
+  value       = docker_network.main.id
+}
+
+output "volumes" {
+  description = "Sorted list of Docker volume names managed by Terraform."
+  value       = sort([for v in docker_volume.this : v.name])
+}
